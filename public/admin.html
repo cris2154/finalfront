@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración CRUD - Academia Triunfadores</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="header">
+    <nav class="nav-container">
+      <a href="index.html" class="logo-link">
+        <img src="images/logo.png" alt="Academia Triunfadores Logo" class="logo-img">
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Inicio</a></li>
+        <li><a href="nosotros.html" class="nav-link">Nosotros</a></li>
+        <li><a href="galeria.html" class="nav-link">Galeria</a></li>
+        <li><a href="contacto.html" class="nav-link">Contactos</a></li>
+        <li><span id="session-user-badge" class="session-badge" hidden></span></li>
+        <li><a href="login.html" id="logout-btn" class="nav-link" style="color: #f87171;">Cerrar Sesión</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Admin CRUD Content -->
+  <main class="section-container admin-main">
+    <div class="admin-header">
+      <div>
+        <h1 class="admin-title">Panel de Administración (CRUD)</h1>
+        <p class="admin-subtitle">
+          Gestión completa conectada al Backend API (TypeORM + MySQL).
+        </p>
+      </div>
+      <div class="admin-status" id="api-status-pill">Conectando con API...</div>
+    </div>
+
+    <div id="admin-alert" class="alert" role="status" aria-live="polite"></div>
+
+    <!-- Tabs: Contactos / Usuarios -->
+    <div class="admin-tabs">
+      <div
+        class="admin-tablist"
+        role="tablist"
+        focusgroup="tablist nomemory"
+        aria-label="Entidades del CRUD"
+      >
+        <button
+          type="button"
+          role="tab"
+          id="tab-contactos"
+          class="admin-tab"
+          aria-selected="true"
+          focusgroupstart
+        >
+          Contactos <span class="tab-badge" id="count-contactos">0</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-usuarios"
+          class="admin-tab"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Usuarios <span class="tab-badge" id="count-usuarios">0</span>
+        </button>
+      </div>
+
+      <!-- Panel: Contactos -->
+      <div role="tabpanel" id="panel-contactos" aria-labelledby="tab-contactos">
+        <div class="tabpanel-inner">
+          <div class="crud-toolbar">
+            <div class="search-box">
+              <label for="search-contactos" class="sr-only">Buscar contactos</label>
+              <input
+                type="search"
+                id="search-contactos"
+                class="form-control"
+                placeholder="Buscar por nombre, correo, dirección o comentario..."
+              >
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" id="refresh-contactos-btn" class="btn-outline">Actualizar</button>
+              <button type="button" id="new-contacto-btn" class="btn-dark btn-inline">+ Nuevo Contacto</button>
+            </div>
+          </div>
+
+          <div
+            tabindex="0"
+            role="region"
+            aria-labelledby="contactos-caption"
+            class="table-wrapper"
+          >
+            <table class="data-table data-table-contactos">
+              <caption id="contactos-caption" class="sr-only">Contactos registrados en MySQL</caption>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Nombres y Apellidos</th>
+                  <th scope="col">Dirección</th>
+                  <th scope="col">Correo Electrónico</th>
+                  <th scope="col">Comentarios</th>
+                  <th scope="col">Fecha Registro</th>
+                  <th scope="col">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="contacts-tbody">
+                <tr>
+                  <td colspan="7" class="empty-cell">Cargando contactos desde el backend...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel: Usuarios -->
+      <div
+        role="tabpanel"
+        id="panel-usuarios"
+        aria-labelledby="tab-usuarios"
+        hidden="until-found"
+      >
+        <div class="tabpanel-inner">
+          <div class="crud-toolbar">
+            <div class="search-box">
+              <label for="search-usuarios" class="sr-only">Buscar usuarios</label>
+              <input
+                type="search"
+                id="search-usuarios"
+                class="form-control"
+                placeholder="Buscar por nombre de usuario..."
+              >
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" id="refresh-usuarios-btn" class="btn-outline">Actualizar</button>
+              <button type="button" id="new-usuario-btn" class="btn-dark btn-inline">+ Nuevo Usuario</button>
+            </div>
+          </div>
+
+          <div
+            tabindex="0"
+            role="region"
+            aria-labelledby="usuarios-caption"
+            class="table-wrapper"
+          >
+            <table class="data-table data-table-usuarios">
+              <caption id="usuarios-caption" class="sr-only">Usuarios registrados en MySQL</caption>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Usuario</th>
+                  <th scope="col">Fecha Creación</th>
+                  <th scope="col">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody">
+                <tr>
+                  <td colspan="4" class="empty-cell">Cargando usuarios desde el backend...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Crear / Editar Contacto -->
+  <dialog id="contacto-dialog" class="crud-dialog" closedby="any" aria-labelledby="contacto-dialog-title">
+    <div class="dialog-header">
+      <h1 id="contacto-dialog-title" class="dialog-title">Nuevo Contacto</h1>
+      <button type="button" class="dialog-close-btn" data-close-dialog="contacto-dialog" aria-label="Cerrar">&times;</button>
+    </div>
+    <form id="contacto-modal-form" class="dialog-form">
+      <input type="hidden" id="modal-c-id">
+      <div class="form-group">
+        <label for="modal-c-nombres">Apellidos y Nombres *</label>
+        <input type="text" id="modal-c-nombres" class="form-control" required maxlength="150" autofocus>
+      </div>
+      <div class="form-group">
+        <label for="modal-c-correo">Correo Electrónico *</label>
+        <input type="email" id="modal-c-correo" class="form-control" required maxlength="150">
+      </div>
+      <div class="form-group">
+        <label for="modal-c-direccion">Dirección</label>
+        <input type="text" id="modal-c-direccion" class="form-control" maxlength="255">
+      </div>
+      <div class="form-group">
+        <label for="modal-c-comentarios">Comentarios</label>
+        <textarea id="modal-c-comentarios" class="form-control" rows="4"></textarea>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn-outline" data-close-dialog="contacto-dialog">Cancelar</button>
+        <button type="submit" id="contacto-modal-submit" class="btn-dark btn-inline">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal Crear / Editar Usuario -->
+  <dialog id="usuario-dialog" class="crud-dialog" closedby="any" aria-labelledby="usuario-dialog-title">
+    <div class="dialog-header">
+      <h1 id="usuario-dialog-title" class="dialog-title">Nuevo Usuario</h1>
+      <button type="button" class="dialog-close-btn" data-close-dialog="usuario-dialog" aria-label="Cerrar">&times;</button>
+    </div>
+    <form id="usuario-modal-form" class="dialog-form">
+      <input type="hidden" id="modal-u-id">
+      <div class="form-group">
+        <label for="modal-u-usuario">Nombre de Usuario *</label>
+        <input type="text" id="modal-u-usuario" class="form-control" required minlength="3" maxlength="50" autocomplete="off" autofocus>
+      </div>
+      <div class="form-group">
+        <label for="modal-u-password" id="modal-u-password-label">Contraseña *</label>
+        <input type="password" id="modal-u-password" class="form-control" minlength="4" maxlength="100" autocomplete="new-password">
+        <small id="modal-u-password-hint" class="field-hint" hidden>Déjalo vacío para mantener la contraseña actual.</small>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn-outline" data-close-dialog="usuario-dialog">Cancelar</button>
+        <button type="submit" id="usuario-modal-submit" class="btn-dark btn-inline">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal Confirmación de Eliminación -->
+  <dialog id="confirm-dialog" class="crud-dialog crud-dialog-sm" closedby="any" aria-labelledby="confirm-dialog-title">
+    <div class="dialog-header">
+      <h1 id="confirm-dialog-title" class="dialog-title">Confirmar eliminación</h1>
+    </div>
+    <p id="confirm-dialog-message" class="dialog-message">¿Estás seguro de que deseas eliminar este registro?</p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="cancel" class="btn-outline" autofocus>Cancelar</button>
+      <button type="submit" value="confirm" class="btn-danger">Eliminar</button>
+    </form>
+  </dialog>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Todos los Derechos Reservados &copy; a Cristhian Huaman.</p>
+  </footer>
+
+  <script src="/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

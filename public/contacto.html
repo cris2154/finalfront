@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contactos - Academia Triunfadores</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="header">
+    <nav class="nav-container">
+      <a href="index.html" class="logo-link">
+        <img src="images/logo.png" alt="Academia Triunfadores Logo" class="logo-img">
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Inicio</a></li>
+        <li><a href="nosotros.html" class="nav-link">Nosotros</a></li>
+        <li><a href="galeria.html" class="nav-link">Galeria</a></li>
+        <li class="dropdown">
+          <a href="#" class="nav-link active">Servicios &#9662;</a>
+          <ul class="dropdown-menu">
+            <li><a href="nosotros.html" class="dropdown-link">Blog</a></li>
+            <li><a href="login.html" class="dropdown-link">Login</a></li>
+            <li><a href="contacto.html" class="dropdown-link">Contactos</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Contact Layout (Split: Map on Left, Form on Right) -->
+  <main class="contact-container">
+    <!-- Map Column -->
+    <div class="map-card">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15606.467472061266!2d-77.0427934!3d-12.0463731!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c8b5d3566113%3A0x6b7975b9f8f4a7c!2sPlaza%20Mayor%20de%20Lima!5e0!3m2!1ses!2spe!4v1700000000000!5m2!1ses!2spe" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Ubicación Centro de Lima">
+      </iframe>
+    </div>
+
+    <!-- Contact Form Column -->
+    <div class="contact-card">
+      <div id="contact-alert" class="alert"></div>
+
+      <form id="contact-form">
+        <div class="form-group">
+          <label for="nombres">Apellidos y Nombres</label>
+          <input type="text" id="nombres" name="nombres" class="form-control" placeholder="Alex Guevara Lopez" required>
+        </div>
+
+        <div class="form-group">
+          <label for="direccion">Dirección</label>
+          <input type="text" id="direccion" name="direccion" class="form-control" placeholder="Av. Wilson 1234">
+        </div>
+
+        <div class="form-group">
+          <label for="correo">Correo</label>
+          <input type="email" id="correo" name="correo" class="form-control" placeholder="Ingresa tu Correo" required>
+        </div>
+
+        <div class="form-group">
+          <label for="comentarios">Comentarios</label>
+          <textarea id="comentarios" name="comentarios" class="form-control" rows="5" placeholder="Escribe tu consulta aquí..."></textarea>
+        </div>
+
+        <div style="margin-top: 24px;">
+          <button type="submit" class="btn-dark">Enviar</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Todos los Derechos Reservados &copy; a Cristhian Huaman.</p>
+  </footer>
+
+  <script src="/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

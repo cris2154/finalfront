@@ -1,0 +1,20 @@
+{
+  "name": "academia-triunfadores-frontend",
+  "version": "2.0.0",
+  "description": "Frontend Web desacoplado de Academia Triunfadores para despliegue independiente en Railway",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "keywords": ["idat", "ec3", "frontend", "crud", "docker", "railway"],
+  "author": "Cristhian",
+  "license": "ISC"
+}
