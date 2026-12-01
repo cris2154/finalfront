@@ -284,13 +284,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const contactoDialog = document.getElementById('contacto-dialog');
     const contactoForm = document.getElementById('contacto-modal-form');
     const contactoDialogTitle = document.getElementById('contacto-dialog-title');
+    const contactoModalAlert = document.getElementById('contacto-modal-alert');
 
     const usuarioDialog = document.getElementById('usuario-dialog');
     const usuarioForm = document.getElementById('usuario-modal-form');
     const usuarioDialogTitle = document.getElementById('usuario-dialog-title');
+    const usuarioModalAlert = document.getElementById('usuario-modal-alert');
     const usuarioPasswordInput = document.getElementById('modal-u-password');
     const usuarioPasswordLabel = document.getElementById('modal-u-password-label');
     const usuarioPasswordHint = document.getElementById('modal-u-password-hint');
+
+    function hideAlert(element) {
+      if (!element) return;
+      element.className = 'alert';
+      element.innerText = '';
+    }
 
     const confirmDialog = document.getElementById('confirm-dialog');
     const confirmMessage = document.getElementById('confirm-dialog-message');
@@ -418,6 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Backend health status pill
+    apiStatusPill.title = `Backend API: ${API_BASE_URL}`;
     async function checkBackendHealth() {
       try {
         const { response, data } = await apiFetch('/api/health');
@@ -429,7 +438,7 @@ document.addEventListener('DOMContentLoaded', () => {
           apiStatusPill.className = 'admin-status is-error';
         }
       } catch {
-        apiStatusPill.innerText = 'Backend no disponible';
+        apiStatusPill.innerText = `Backend no disponible (${API_BASE_URL})`;
         apiStatusPill.className = 'admin-status is-error';
       }
     }
@@ -489,6 +498,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function openContactoModal(contacto = null) {
       contactoForm.reset();
+      hideAlert(contactoModalAlert);
       if (contacto) {
         contactoDialogTitle.innerText = `Editar Contacto #${contacto.id}`;
         document.getElementById('modal-c-id').value = String(contacto.id);
@@ -583,10 +593,18 @@ document.addEventListener('DOMContentLoaded', () => {
           );
           await loadContactos(searchContactos.value.trim());
         } else {
-          showAlert(alertBox, (data && data.message) || 'Error al guardar contacto.', 'error');
+          showAlert(
+            contactoModalAlert,
+            (data && data.message) || 'Error al guardar contacto.',
+            'error'
+          );
         }
       } catch {
-        showAlert(alertBox, 'Error de conexión al guardar contacto.', 'error');
+        showAlert(
+          contactoModalAlert,
+          'Error de conexión al guardar contacto.',
+          'error'
+        );
       } finally {
         submitBtn.disabled = false;
         submitBtn.innerText = 'Guardar';
@@ -645,6 +663,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function openUsuarioModal(user = null) {
       usuarioForm.reset();
+      hideAlert(usuarioModalAlert);
       if (user) {
         usuarioDialogTitle.innerText = `Editar Usuario #${user.id}`;
         document.getElementById('modal-u-id').value = String(user.id);
@@ -740,10 +759,18 @@ document.addEventListener('DOMContentLoaded', () => {
           );
           await loadUsuarios(searchUsuarios.value.trim());
         } else {
-          showAlert(alertBox, (data && data.message) || 'Error al guardar usuario.', 'error');
+          showAlert(
+            usuarioModalAlert,
+            (data && data.message) || 'Error al guardar usuario.',
+            'error'
+          );
         }
       } catch {
-        showAlert(alertBox, 'Error de conexión al guardar usuario.', 'error');
+        showAlert(
+          usuarioModalAlert,
+          'Error de conexión al guardar usuario.',
+          'error'
+        );
       } finally {
         submitBtn.disabled = false;
         submitBtn.innerText = 'Guardar';

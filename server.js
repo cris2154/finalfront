@@ -8,9 +8,13 @@ const PORT = parseInt(process.env.PORT || '8080', 10);
 const HOST = '0.0.0.0';
 
 function getApiUrl() {
-  return (process.env.API_URL || 'http://localhost:3000')
+  const raw = (process.env.API_URL || 'http://localhost:3000')
     .trim()
     .replace(/\/+$/, '');
+  if (!raw) return 'http://localhost:3000';
+  if (/^https?:\/\//i.test(raw)) return raw;
+  const isLocal = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(raw);
+  return `${isLocal ? 'http' : 'https'}://${raw}`;
 }
 
 app.set('trust proxy', 1);
