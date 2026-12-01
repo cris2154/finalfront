@@ -1,0 +1,26 @@
+meta {
+  name: Frontend Config (sync API_URL)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{FRONTEND_URL}}/config.js
+  body: none
+  auth: none
+}
+
+script:post-response {
+  const raw = String(res.getBody() || "");
+  const match = raw.match(/API_URL:\s*"([^"]+)"/);
+  if (match && match[1]) {
+    bru.setVar("API_URL", match[1]);
+  }
+}
+
+tests {
+  test("Status is 200 and exposes API_URL", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(String(res.getBody())).to.include("API_URL");
+  });
+}

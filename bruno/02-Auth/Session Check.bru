@@ -1,0 +1,22 @@
+meta {
+  name: Session Check
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{API_URL}}/api/auth/session
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("Session is active", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().loggedIn).to.equal(true);
+  });
+}

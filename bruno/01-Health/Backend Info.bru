@@ -1,0 +1,17 @@
+meta {
+  name: Backend Info
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{API_URL}}/
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

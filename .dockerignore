@@ -6,4 +6,5 @@ npm-debug.log*
 .env.*
 !.env.example
 README.md
+bruno
 .DS_Store

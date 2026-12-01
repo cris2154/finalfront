@@ -1,0 +1,25 @@
+meta {
+  name: 4-Actualizar Usuario
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{API_URL}}/api/usuarios/{{usuarioId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "usuario": "docente_editado",
+    "password": "nuevaClave123"
+  }
+}
+
+tests {
+  test("Usuario updated with status 200", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().success).to.equal(true);
+  });
+}

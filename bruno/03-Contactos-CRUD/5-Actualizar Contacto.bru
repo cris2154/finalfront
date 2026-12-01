@@ -1,0 +1,27 @@
+meta {
+  name: 5-Actualizar Contacto
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{API_URL}}/api/contactos/{{contactoId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nombres": "Ana Torres Actualizada",
+    "direccion": "Av. Wilson 456",
+    "correo": "ana.actualizada@example.com",
+    "comentarios": "Confirmado turno tarde"
+  }
+}
+
+tests {
+  test("Contacto updated with status 200", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().success).to.equal(true);
+  });
+}

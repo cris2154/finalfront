@@ -1,0 +1,19 @@
+meta {
+  name: 1-Listar Contactos
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{API_URL}}/api/contactos
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status is 200 and returns array", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().success).to.equal(true);
+    expect(res.getBody().data).to.be.an("array");
+  });
+}

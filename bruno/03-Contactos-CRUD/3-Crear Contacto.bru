@@ -1,0 +1,35 @@
+meta {
+  name: 3-Crear Contacto
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{API_URL}}/api/contactos
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nombres": "Ana Torres Perez",
+    "direccion": "Av. Arequipa 1234",
+    "correo": "ana.torres@example.com",
+    "comentarios": "Consulta sobre ciclo semestral UNI"
+  }
+}
+
+script:post-response {
+  const data = res.getBody();
+  if (res.getStatus() === 201 && data && data.data && data.data.id) {
+    bru.setVar("contactoId", data.data.id);
+  }
+}
+
+tests {
+  test("Contacto created with status 201", function() {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().success).to.equal(true);
+    expect(res.getBody().data.id).to.be.a("number");
+  });
+}

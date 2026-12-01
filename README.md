@@ -60,3 +60,13 @@ proyectofinal-frontend/
    - `API_URL` = `https://<dominio-publico-de-tu-backend>.up.railway.app`
 4. En **Settings → Networking → Public Networking**, haz clic en **Generate Domain**.
 5. *(Opcional recomendado)* Copia el dominio público generado del Frontend y colócalo en la variable `CORS_ORIGIN` del servicio Backend.
+
+---
+
+## 🐶 Probar la API con Bruno (`bruno/`)
+
+Este repositorio incluye la colección de Bruno lista para abrir en la carpeta [`bruno/`](./bruno):
+
+1. En **Bruno**, haz clic en **Open Collection** y selecciona la carpeta `bruno/` de este repositorio.
+2. Selecciona el entorno **Local** o **Railway** (arriba a la derecha) y ajusta `API_URL` con el dominio de tu backend *(o coloca `FRONTEND_URL` y ejecuta **01-Health → Frontend Config** para sincronizar `API_URL` automáticamente desde `/config.js`)*.
+3. Ejecuta las carpetas en orden (`01-Health`, `02-Auth`, `03-Contactos-CRUD`, `04-Usuarios-CRUD`): `Login Admin`, `Crear Contacto` y `Crear Usuario` guardan automáticamente `token`, `contactoId` y `usuarioId` para los siguientes requests.

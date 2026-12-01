@@ -1,0 +1,33 @@
+meta {
+  name: Login Admin
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{API_URL}}/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "usuario": "admin",
+    "password": "admin123"
+  }
+}
+
+script:post-response {
+  const data = res.getBody();
+  if (res.getStatus() === 200 && data && data.token) {
+    bru.setVar("token", data.token);
+  }
+}
+
+tests {
+  test("Login succeeds and returns token", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().success).to.equal(true);
+    expect(res.getBody().token).to.be.a("string");
+  });
+}

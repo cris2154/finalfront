@@ -1,0 +1,17 @@
+meta {
+  name: Backend Liveness
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{API_URL}}/health
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

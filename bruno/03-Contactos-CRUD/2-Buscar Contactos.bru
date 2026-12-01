@@ -1,0 +1,22 @@
+meta {
+  name: 2-Buscar Contactos
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{API_URL}}/api/contactos?search=Ana
+  body: none
+  auth: none
+}
+
+params:query {
+  search: Ana
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().success).to.equal(true);
+  });
+}
