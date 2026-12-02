@@ -165,10 +165,10 @@ document.addEventListener('DOMContentLoaded', () => {
           showAlert(alertBox, (data && data.message) || 'Credenciales incorrectas.', 'error');
         }
       } catch (err) {
-        console.error('Error al iniciar sesión:', err);
+        console.error('Error al iniciar sesión:', err, 'API_BASE_URL =', API_BASE_URL);
         showAlert(
           alertBox,
-          'Error de comunicación con el servidor Backend.',
+          `Error de comunicación con el servidor Backend (${API_BASE_URL}). Verifica API_URL y CORS_ORIGIN.`,
           'error'
         );
       } finally {
